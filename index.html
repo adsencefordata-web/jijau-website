@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jijau Sanstha | एक आधारवड</title>
+<meta name="description" content="Free schools, hospitals, ambulances, libraries and training across Konkan. Jijau Shaikshanik & Samajik Sanstha, Maharashtra.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" href="img/logo-white.webp">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("jijau-theme")==="day")document.documentElement.classList.add("day")}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=1798297584">
+</head>
+<body>
+<a class="skip" href="#main" data-mr="मुख्य मजकुराकडे जा">Skip to content</a>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="tree" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Jijau Sanstha, back to top"><img src="img/logo-white.webp" alt="" width="45" height="60"></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#about" data-mr="संस्था">Who we are</a>
+    <a href="#health" data-mr="आरोग्य">Healthcare</a>
+    <a href="#education" data-mr="शिक्षण">Education</a>
+    <a href="#careers" data-mr="करिअर">Careers</a>
+    <a href="#women" data-mr="महिला">Women</a>
+    <a href="#farming" data-mr="शेती">Farming</a>
+    <a href="#gallery" data-mr="छायाचित्रे">Gallery</a>
+    <a href="#videos" data-mr="व्हिडिओ">Videos</a>
+    <a href="#help" data-mr="संपर्क">Contact</a>
+    <button class="theme inmenu" type="button" data-theme-btn><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><span></span></button>
+  </nav>
+  <div class="nav-act">
+    <button class="theme" type="button" data-theme-btn><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100L7 17M17 7l2.100-2.100"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Background music"><i></i><i></i><i></i><i></i></button>
+    <button class="lang" id="lang" type="button" aria-label="Switch language to Marathi">मराठी</button>
+    <a class="sos" href="tel:9689148614"><b data-mr="मोफत रुग्णवाहिका">Free ambulance</b> <span>9689148614</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-in">
+    <h1><span lang="mr">एक <br>आधारवड</span></h1>
+    <p class="hero-sub" data-mr="कोकणातील प्रत्येक कुटुंबासाठी आधार देणारा वटवृक्ष.">A banyan tree that shelters the families of Konkan.</p>
+    <p class="hero-lede" data-mr="मोफत शाळा, रुग्णालये, रुग्णवाहिका, अभ्यासिका, कृषी विकास आणि कौशल्य प्रशिक्षण, दोन दशकांपासून.">For two decades: free schools, hospitals, ambulances, libraries, farm guidance and skill training.</p>
+    <div class="row">
+      <a class="btn gold" href="#help" data-mr="मोफत मदत मिळवा">Find free help</a>
+      <button class="btn line" id="song" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4v16l13-8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span data-mr="जय जिजाऊ गीत ऐका">Play the Jay Jijau song</span></button>
+    </div>
+  </div>
+  <p class="leafnote" data-mr="या झाडाला २०,००० पाने आहेत. जिजाऊच्या उपक्रमांतून शिकलेल्या प्रत्येक विद्यार्थ्यासाठी एक. पाने हलवून पाहा.">20,000 leaves, one for every student who has learned with Jijau. Move through them.</p>
+</section>
+
+<section class="roots" id="roots" aria-label="Our five programmes">
+  <div class="stick">
+    <ol class="rootnav" id="rootnav"></ol>
+    <div id="rootpanels"></div>
+    <div class="mapstep" id="mapstep">
+      <h2 data-mr="पाच जिल्ह्यांत रुजलेले">Rooted in five districts</h2>
+      <div class="dists" id="dists"></div>
+      <div class="glimpse" id="glimpse" aria-live="polite"></div>
+    </div>
+    <div id="pins" aria-hidden="true"></div>
+  </div>
+</section>
+
+<div class="solid">
+<section class="about" id="about">
+  <div class="story" id="story"><div class="story-stick">
+    <div class="wrap story-in">
+      <div class="chaps">
+        <article class="chap"><h2 data-mr="एका गावातून सुरुवात">It began in a single village</h2>
+          <p class="big" data-mr="निलेश भगवान सांबरे यांचा जन्म पालघर जिल्ह्यातील एका शेतकरी कुटुंबात झाला.">Nilesh Bhagwan Sambare was born into a farming family in Palghar district.</p></article>
+        <article class="chap"><h2 data-mr="व्यवसायाचा नफा, समाजासाठी">A builder who gave the profit away</h2>
+          <p class="big" data-mr="स्थापत्य अभियांत्रिकीमधील पदविका आणि कला शाखेतील पदवी घेतल्यानंतर त्यांनी बांधकाम व्यवसाय उभारला. त्यातून मिळणारा नफा त्यांनी समाजाचे ऋण फेडण्याचे माध्यम मानले.">After a Diploma in Civil Engineering and a Bachelor of Arts, he built a construction business and treated its profits as a means of giving back to society.</p></article>
+        <article class="chap"><h2 data-mr="आज त्याची सावली संपूर्ण कोकणावर">Now its shade covers Konkan</h2>
+          <p class="big" data-mr="त्यांच्या नेतृत्वाखाली एका गावातून सुरू झालेली संस्था आज मोफत शाळा, रुग्णालये, दवाखाने, अभ्यासिका आणि प्रशिक्षण केंद्रांचे जाळे बनली आहे.">Under his leadership, one village’s effort has grown into a network of free schools, hospitals, clinics, libraries and training centres.</p>
+          <ul class="mini"><li><b>3</b><span data-mr="रुग्णालये">hospitals</span></li><li><b>10</b><span data-mr="शाळा">schools</span></li><li><b>35</b><span data-mr="रुग्णवाहिका">ambulances</span></li><li><b>54</b><span data-mr="अभ्यासिका">libraries</span></li></ul>
+          <div class="row"><button class="btn ink" data-sheet="about" type="button" data-mr="आम्ही कोण आहोत">Read who we are</button><button class="btn inkline" data-play="SYS9rZoBdR4" type="button" data-mr="त्यांचे जोश Talk पाहा">Watch his Josh Talk</button></div></article>
+      </div>
+      <figure class="stage" id="stage">
+        <svg id="rings" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <img src="img/pair.webp" alt="Nilesh Bhagwan Sambare, founder of Jijau Sanstha" id="pair">
+        <canvas id="grainp" aria-hidden="true"></canvas>
+        <figcaption data-mr="मा. श्री. निलेश भगवान सांबरे (आप्पा), संस्थापक">Hon. Shri Nilesh Bhagwan Sambare (Appa), Founder</figcaption>
+      </figure>
+    </div>
+  </div></div>
+  <blockquote class="wrap vow" id="vow" data-mr="मी माझ्या समाजाचा ऋणी आहे; मानवसेवा हीच माझ्यासाठी सर्वोच्च भक्ती आहे.">I am indebted to my society; serving humanity is my greatest devotion.</blockquote>
+</section>
+
+<section class="sight" id="health">
+  <img class="sight-img" src="img/f/heal25.webp" alt="Patients at a Jijau eye-care camp">
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="sight-txt" id="sighttxt" aria-live="polite">
+    <div class="before"><h2 data-mr="मोतीबिंदू झालेल्या व्यक्तीला जग असे दिसते">This is how a person with a cataract sees the world</h2>
+      <p data-mr="धूसर चेहरे. धूसर रस्ते. रोज. त्यांच्यासाठी हे धुके दूर करा.">Blurred faces. Blurred roads. Every single day. Clear it for them.</p>
+      <button class="btn blue" id="clearfog" type="button" data-mr="मोतीबिंदू दूर करण्यासाठी येथे क्लिक करा">Click here to remove the cataract</button></div>
+    <div class="after"><h2 data-mr="तुम्ही ते धुके दूर केले">You made the world clear again</h2>
+      <p data-mr="मोफत शस्त्रक्रियेनंतर रुग्णाला मिळणारा हाच तो क्षण. जिजाऊच्या प्रत्येक रुग्णालयात दररोज २५ हून अधिक मोतीबिंदू शस्त्रक्रिया होतात. औषधे, शस्त्रक्रिया आणि चष्मे, सर्व मोफत.">This is the moment a free surgery gives back. Each Jijau hospital performs 25+ cataract surgeries on a typical day, with medicines, surgery and spectacles all free.</p>
+      <div class="row"><a class="btn blue" href="#vol" data-mr="प्रत्यक्षात मदत करा">Help do this for real</a><button class="btn inkline" id="refog" type="button" data-mr="पुन्हा पाहा">See it again</button></div></div>
+  </div>
+</section>
+
+<section class="hosp" id="hospitals">
+  <div class="wrap">
+    <h2 data-mr="तीन रुग्णालये. बिल नाही.">Three hospitals. No bill.</h2>
+    <p class="intro" data-mr="प्रत्येकी १३० हून अधिक खाटा, २४ तास, वर्षाचे ३६५ दिवस. उपचार, शस्त्रक्रिया, तपासण्या आणि औषधे मोफत. खालील प्रत्येक ठिपका म्हणजे एका सामान्य दिवशी सेवा मिळालेली एक व्यक्ती.">130+ beds each, open 24 hours, 365 days a year. Treatment, surgery, tests and medicines are free. Every dot below is one person seen on a typical day.</p>
+    <div class="tabbar"><div class="tabs" role="tablist" id="htabs"></div><button class="hold" id="hhold" type="button" aria-pressed="false"></button></div>
+    <div class="hbody" id="hbody"></div>
+  </div>
+  <div class="wrap trio" id="trio"></div>
+</section>
+
+<section class="amb" id="ambulance">
+  <div class="drive" id="drive" aria-hidden="true"><div class="van" id="van"></div></div>
+  <div class="wrap amb-grid">
+    <div class="amb-txt">
+      <h2 data-mr="प्रत्येक सेकंद महत्त्वाचा">Every second matters</h2>
+      <p data-mr="३५ मोफत रुग्णवाहिका २४ तास तयार. आतापर्यंत ३०,००० हून अधिक रुग्णांना मदत.">35 free ambulances stand ready 24 hours a day. They have already carried more than 30,000 patients.</p>
+      <a class="bigcall" href="tel:9689148614"><span data-mr="रुग्णवाहिका हवी आहे? आत्ता कॉल करा">Need an ambulance? Call now</span><b>9689148614</b></a>
+      <p class="dispatch" id="dispatch" aria-live="off"></p>
+      <button class="fleet" type="button" data-play="Sj1hRrljDn4" data-tall><img src="img/fleet.webp" alt="Jijau Sanstha’s free ambulances parked in a row" loading="lazy"><i class="play"></i><span data-mr="जिजाऊच्या रुग्णवाहिका पाहा">See the real fleet</span></button>
+    </div>
+    <div class="mapbox">
+      <svg id="ambmap" role="img" aria-label="Map of Konkan showing where the 35 ambulances are stationed"></svg>
+      <p class="maphint" data-mr="नकाशावर क्लिक करा आणि सर्वात जवळची रुग्णवाहिका कशी निघते ते पाहा.">Click the map to see the nearest ambulance set off.</p>
+      <div class="zoom" id="zoom" role="group" aria-label="Map area"></div>
+      <p class="fine" data-mr="नकाशा केवळ माहितीसाठी आहे; अंतर अंदाजे व सरळ रेषेत आहे. आपत्कालीन स्थितीत नेहमी कॉल करा.">For illustration only, with approximate straight-line distances. In an emergency, always call.</p>
+    </div>
+  </div>
+</section>
+
+<section class="edu" id="education">
+  <div class="wrap edu-grid">
+    <div class="edu-txt">
+      <h2 data-mr="शिक्षण मोफत, स्वप्नांना मर्यादा नाहीत">Education is free. Dreams are limitless.</h2>
+      <p class="big" data-mr="जिजाऊ दरवर्षी ३५ लाखांहून अधिक वह्या मोफत वाटते. ही उघडा: पान पकडा आणि वर उचला.">Jijau gives away more than 35 lakh notebooks every year. Open this one: take hold of a page and lift it.</p>
+      <div class="row"><button class="btn ink" data-sheet="education" type="button" data-mr="शिक्षणाविषयी सर्व काही">Everything about education</button><a class="btn inkline" href="tel:9921892219"><span data-mr="प्रवेश चौकशी">Admissions</span> 9921892219</a></div>
+    </div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<section class="run" id="careers">
+  <div class="crowd" id="crowd"><div class="crowd-stick">
+    <canvas id="people" aria-hidden="true"></canvas>
+    <div class="crowd-txt">
+      <article class="cw"><h2 data-mr="गरिबीला महत्त्वाकांक्षेच्या आड येऊ देऊ नका">Let poverty never limit your ambition</h2><p class="big" data-mr="येथील प्रत्येक ठिपका म्हणजे जिजाऊच्या मोफत प्रशिक्षणानंतर शासकीय सेवेत रुजू झालेली एक व्यक्ती.">Each grain of light here is one person who trained free with Jijau and won a government job.</p></article>
+      <article class="cw low"><span class="sr">4,000+</span><p class="big" data-mr="आमच्या UPSC-MPSC अकादमींतून घडलेले शासकीय अधिकारी.">officers from our coaching academies now hold government posts.</p></article>
+      <article class="cw low"><span class="sr">8,000+</span><p class="big" data-mr="महाराष्ट्र पोलीस, वन विभाग, अग्निशमन सेवा आणि सैन्यात निवड.">selected for the Maharashtra Police, Forest Department, Fire Service and Army.</p></article>
+    </div>
+  </div></div>
+  <div class="wrap run-foot">
+    <ul class="trio3"><li><b data-n="54">54</b><span data-mr="मोफत UPSC-MPSC प्रशिक्षण केंद्रे">free UPSC-MPSC centres</span></li><li><b data-n="36">36</b><span data-mr="मोफत पोलीस व सैन्य भरतीपूर्व अकादमी">free police and army academies</span></li><li><b data-n="54">54</b><span data-mr="मोफत अभ्यासिका">free libraries</span></li></ul>
+    <div class="row"><button class="btn gold" data-sheet="careers" type="button" data-mr="सर्व केंद्रे व प्रशिक्षण">All centres and training</button>
+    <a class="btn line" href="tel:9325877687"><span>UPSC-MPSC</span> 9325877687</a><a class="btn line" href="tel:7083454777"><span data-mr="पोलीस व सैन्य">Police and army</span> 7083454777</a></div>
+  </div>
+  <div class="strip" data-strip="careers"></div>
+</section>
+
+<section class="wom" id="women">
+  <div class="zari" aria-hidden="true"></div>
+  <div class="wrap wom-in">
+    <h2 data-mr="एक लाख महिला. एकेक टाका.">One lakh women, one stitch at a time</h2>
+    <p class="hint" data-mr="सुई तुमच्या मागे येईल. शिवून पाहा.">The needle follows you. Sew the number.</p>
+    <div class="hoop" id="hoop" role="img" aria-label="1,00,000+, embroidered in gold thread"><canvas id="cloth"></canvas><canvas id="needle"></canvas></div>
+    <p class="big" data-mr="महिलांना मोफत रोजगाराभिमुख प्रशिक्षण. ८०,००० हून अधिक महिला बचत गटांशी जोडलेल्या.">women given free employment-oriented training, and more than 80,000 connected through self-help groups.</p>
+    <ul class="tools" id="tools"></ul>
+    <p class="learn" id="learn"></p>
+    <div class="row"><button class="btn ink" data-sheet="women" type="button" data-mr="महिला सक्षमीकरण, सविस्तर">More on women’s programmes</button><a class="btn inkline" href="tel:9046635111"><span data-mr="कॉल करा">Call</span> 9046635111</a></div>
+  </div>
+  <div class="zari" aria-hidden="true"></div>
+</section>
+
+<section class="farm" id="farming">
+  <div class="wrap farm-grid">
+    <div>
+      <h2 data-mr="बारमाही शेती">Farming that lasts all year</h2>
+      <p class="big" data-mr="अनिश्चित पाऊस आणि हंगामी उत्पन्नाला तोंड देणाऱ्या शेतकरी कुटुंबांना जिजाऊ मोफत मार्गदर्शन करते. मार्गदर्शनाची क्षेत्रे:">Jijau gives free guidance to farming families facing uncertain rain and seasonal income. It covers:</p>
+      <ul class="areas" id="areas"></ul>
+      <div class="row"><button class="btn ink" data-sheet="farming" type="button" data-mr="कृषी मार्गदर्शन, सविस्तर">More on farm guidance</button><a class="btn inkline" href="tel:9921892219"><span data-mr="कॉल करा">Call</span> 9921892219</a></div>
+    </div>
+    <figure class="farm-pic"><img src="img/f/agri10.webp" alt="A Jijau team member hands a sapling to a woman, in front of the Jijau Sanstha banner" loading="lazy"><figcaption data-mr="पालघर जिल्ह्यातील गावांत रोपांचे वाटप">Saplings handed to villagers in Palghar district</figcaption></figure>
+  </div>
+  <div class="field" id="field"><canvas id="crop" aria-hidden="true"></canvas></div>
+  <div class="strip" data-strip="farming"></div>
+</section>
+
+<section class="gal" id="gallery">
+  <div class="wrap gal-head"><h2 data-mr="फोटोंची भिंत">The wall of days</h2><p data-mr="कोणत्याही दिशेने ओढा. मोठा करण्यासाठी फोटोवर टॅप करा.">Drag in any direction. Tap a photo to open it.</p><div class="chips" id="gchips"></div></div>
+  <div class="wall" id="wall" tabindex="0" role="application" aria-label="Photo wall. Use arrow keys to move."></div>
+</section>
+
+<section class="tv" id="videos">
+  <div class="wrap">
+    <div class="tv-head"><h2 data-mr="त्यांच्याच शब्दांत">In their own words</h2>
+    <a class="btn line" target="_blank" rel="noopener" href="https://www.youtube.com/@jijausanstha" data-mr="YouTube वर ९३.१ हजार सदस्य">93.1K subscribers on YouTube</a></div>
+    <div class="screen" id="screen"></div>
+    <div class="chips" id="vchips"></div>
+  </div>
+  <div class="reel" id="reel"></div>
+  <div class="wrap social" aria-label="Follow Jijau Sanstha"><a href="https://www.youtube.com/@jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.500A3 3 0 0 0 1 7.200 31 31 0 0 0 .600 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.500 8.900.500 8.900.500s7 0 8.900-.500a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .400-4.800 31 31 0 0 0-.400-4.800zM9.700 15.300V8.700l6 3.300z"/></svg><b>YouTube</b><span>@jijausanstha</span></a><a href="https://www.instagram.com/jijausanstha/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg><b>Instagram</b><span>@jijausanstha</span></a><a href="https://www.facebook.com/jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.200 2.200.200v2.500h-1.300c-1.200 0-1.600.800-1.600 1.600V12h2.800l-.400 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg><b>Facebook</b><span>jijausanstha</span></a><a href="https://x.com/sambare_nilesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 2.500h3.300l-7.200 8.200 8.500 11.300h-6.700l-5.200-6.900L4.900 22H1.600l7.700-8.800L1.200 2.500H8l4.700 6.300zm-1.200 17.500h1.800L7 4.400H5z"/></svg><b>X</b><span data-mr="संस्थापक, @sambare_nilesh">Founder, @sambare_nilesh</span></a></div>
+</section>
+
+<section class="help" id="help">
+  <div class="wrap">
+    <h2 data-mr="तुम्हाला काय हवे आहे?">What do you need?</h2>
+    <div class="ask"><span id="needl" data-mr="मला हवे आहे">I need</span> <div class="pick"><button type="button" id="need" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="needl need"></button><ul id="needs" role="listbox" tabindex="-1" aria-labelledby="needl" hidden></ul></div></div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="cols">
+      <div><h3 data-mr="भेट द्या">Visit us</h3><p data-mr="झडपोली, पोस्ट ओंदे, तालुका विक्रमगड, जिल्हा पालघर, महाराष्ट्र, भारत.">Zadpoli, Post Onde, Taluka Vikramgad, District Palghar, Maharashtra, India.</p><p><a href="tel:7798856788">7798856788</a><br><a href="mailto:jijaucsr.com@gmail.com">jijaucsr.com@gmail.com</a></p></div>
+      <div><h3 data-mr="वार्षिक अहवाल">Annual reports</h3><p data-mr="कायद्याने बंधनकारक नसतानाही आम्ही अहवाल प्रकाशित करतो.">We publish these even when the law does not ask us to.</p>
+        <ul class="reports"><li><a href="media/annual-report-2025-26.pdf" target="_blank">2025-2026 <small>PDF, 4 MB</small></a></li><li><a href="media/annual-report-2024-25.pdf" target="_blank">2024-2025 <small>PDF, 4 MB</small></a></li><li><a href="https://jijausanstha.com/wp-content/uploads/2026/12/ANNUAL-REPORT_JIJAU.pdf" target="_blank" rel="noopener">2023-2025 <small>PDF, 124 MB</small></a></li></ul></div>
+      <form id="vol"><h3 data-mr="स्वयंसेवक व्हा">Become a volunteer</h3>
+        <label><span data-mr="नाव">Name</span><input name="name" required autocomplete="name"></label>
+        <label><span data-mr="फोन">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+        <label><span data-mr="तुम्ही कशी मदत करू शकता?">How would you like to help?</span><input name="how"></label>
+        <button class="btn ink" type="submit" data-mr="ईमेल तयार करा">Write the email</button>
+        <p class="fine" data-mr="तुमचे ईमेल अ‍ॅप तयार संदेशासह उघडेल.">Your email app opens with the message ready to send.</p></form>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="fin" id="join">
+  <div class="fin-in">
+    <h2 data-mr="या सावलीत सर्वांसाठी जागा आहे">There is room in this shade for everyone</h2>
+    <p data-mr="मोफत शिक्षण, आरोग्य आणि स्वावलंबनाच्या कार्यात सहभागी व्हा.">Help carry free education, healthcare and self-reliance to the next family.</p>
+    <div class="row center"><a class="btn gold" href="mailto:jijaucsr.com@gmail.com?subject=I%20would%20like%20to%20support%20Jijau%20Sanstha" data-mr="देणगीसाठी संपर्क करा">Talk to us about giving</a><a class="btn line" href="#help" data-mr="स्वयंसेवक व्हा">Become a volunteer</a></div>
+  </div>
+  <footer><img src="img/logo-white.webp" alt="Jijau Sanstha" width="67" height="90"><p data-mr="© २०२६ जिजाऊ शैक्षणिक व सामाजिक संस्था, महाराष्ट्र">© 2026 Jijau Shaikshanik & Samajik Sanstha, Maharashtra</p>
+  <p class="socials"><a href="https://www.youtube.com/@jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.500A3 3 0 0 0 1 7.200 31 31 0 0 0 .600 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.500 8.900.500 8.900.500s7 0 8.900-.500a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .400-4.800 31 31 0 0 0-.400-4.800zM9.700 15.300V8.700l6 3.300z"/></svg><b>YouTube</b></a><a href="https://www.instagram.com/jijausanstha/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg><b>Instagram</b></a><a href="https://www.facebook.com/jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.200 2.200.200v2.500h-1.300c-1.200 0-1.600.800-1.600 1.600V12h2.800l-.400 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg><b>Facebook</b></a><a href="https://x.com/sambare_nilesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 2.500h3.300l-7.200 8.200 8.500 11.300h-6.700l-5.200-6.900L4.900 22H1.600l7.700-8.800L1.200 2.500H8l4.700 6.300zm-1.200 17.500h1.800L7 4.400H5z"/></svg><b>X, founder Nilesh Sambare</b></a></p><p><a href="media/jay-jijau.mp3" download data-mr="गीत डाउनलोड करा">Download the song</a></p></footer>
+</section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-t"><div class="sheet-bar"><h2 id="sheet-t"></h2><button type="button" class="x" data-close data-mr="बंद करा">Close</button></div><div class="sheet-body" id="sheet-b"></div></dialog>
+<dialog class="light" id="light" aria-label="Photo"><img id="light-i" alt=""><div class="light-bar"><button type="button" id="lp" data-mr="मागे">Previous</button><button type="button" id="ln" data-mr="पुढे">Next</button><button type="button" data-close data-mr="बंद करा">Close</button></div></dialog>
+<dialog class="light" id="vdlg" aria-label="Video"><div class="vbox" id="vbox"></div><div class="light-bar"><button type="button" data-close data-mr="बंद करा">Close</button></div></dialog>
+<audio id="hope" src="media/hope.mp3" preload="none" loop></audio>
+<audio id="audio" src="media/jay-jijau.mp3" preload="none"></audio>
+<script src="js/app.js?v=1798297584" defer></script>
+</body>
+</html>

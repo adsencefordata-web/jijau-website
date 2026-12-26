@@ -1,0 +1,1 @@
+{"name":"jijau-website","private":true,"scripts":{"build":"esbuild src/app.js --bundle --minify --format=iife --charset=utf8 --outfile=js/app.js","serve":"python3 -m http.server 4173"},"devDependencies":{"esbuild":"*","three":"*"}}
