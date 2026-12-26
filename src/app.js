@@ -18,7 +18,7 @@ const nodes = $$('[data-mr]').map(n => [n, n.innerHTML, n.dataset.mr]);
 function setLang(l) {
   L = l; document.documentElement.lang = l ? 'mr' : 'en';
   nodes.forEach(([n, en, mr]) => { n.innerHTML = l ? mr : en; });
-  $('#lang').textContent = l ? 'English' : 'मराठी'; $('#lang').setAttribute('aria-label', l ? 'Switch language to English' : 'Switch language to Marathi');
+  $('#lang').textContent = l ? 'English' : 'मराठी'; $('#lang').setAttribute('aria-label', l ? 'English, switch language' : 'मराठी, switch language to Marathi');
   store.set('jijau-lang', l); onLang.forEach(f => f());
 }
 $('#lang').onclick = () => setLang(1 - L);
@@ -64,7 +64,7 @@ const rootsEl = $('#roots');
 const goStep = i => { const r = rootsEl.getBoundingClientRect(), top = r.top + scrollY, span = r.height - innerHeight; scrollTo({ top: top + span * (i + .5) / 6, behavior: reduced ? 'auto' : 'smooth' }); };
 onLang.push(() => {
   $('#rootnav').innerHTML = PROG.map((p, i) => `<li><button type="button" data-i="${i}" aria-current="${step === i}">${t(p.n)}</button></li>`).join('');
-  $('#rootpanels').innerHTML = PROG.map((p, i) => `<article class="rp${step === i ? ' on' : ''}"><h2>${t(p.n)}</h2><p>${t(p.p)}</p><ul>${p.s.map(s => `<li><b>${L ? s[0].replace('1 lakh+', '१ लाख+') : s[0]}</b>${s[1 + L]}</li>`).join('')}</ul><a class="btn gold" href="${p.to}">${t(['Step inside', 'आत या'])}</a></article>`).join('');
+  $('#rootpanels').innerHTML = PROG.map((p, i) => `<article class="rp${step === i ? ' on' : ''}"><h2>${t(p.n)}</h2><p>${t(p.p)}</p><ul>${p.s.map(s => `<li><b>${L ? s[0].replace('1 lakh+', '१ लाख+') : s[0]}</b>${s[1 + L]}</li>`).join('')}</ul><a class="btn gold" href="${p.to}">${t(['See this work', 'हे कार्य पाहा'])}</a></article>`).join('');
   $('#dists').innerHTML = DIST.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${dist === i}">${t(d.n)}</button>`).join('');
   $('#pins').innerHTML = DIST.map(d => `<span>${t(d.n)}</span>`).join('');
   setDist(Math.max(0, dist));
@@ -143,6 +143,8 @@ function beat() {
 // ---------------------------------------------------------------- helpers
 const seen = (el, fn, o = {}) => new IntersectionObserver((es, ob) => es.forEach(e => { if (e.isIntersecting) { fn(true); if (o.once) ob.disconnect(); } else if (!o.once) fn(false); }), { threshold: o.th || 0 }).observe(el);
 function fit(c) { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); c.width = r.width * d; c.height = r.height * d; const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return [x, r.width, r.height]; }
+// redraw only when the element itself changes size, not every time a phone's address bar slides
+const onSize = (el, fn) => { let w = el.clientWidth, h = el.clientHeight, id = 0; new ResizeObserver(() => { if (el.clientWidth === w && el.clientHeight === h) return; w = el.clientWidth; h = el.clientHeight; clearTimeout(id); id = setTimeout(fn, 120); }).observe(el); };
 const pos = (e, el) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 
 // founder: words light up as you read
@@ -168,7 +170,7 @@ addEventListener('scroll', vowLit, { passive: true });
     }
     requestAnimationFrame(draw);
   }
-  size(); addEventListener('resize', size); seen(st, v => { if (v && !on) { on = true; requestAnimationFrame(draw); } else if (!v) on = false; });
+  size(); onSize(st.firstElementChild, size); seen(st, v => { if (v && !on) { on = true; requestAnimationFrame(draw); } else if (!v) on = false; });
 }
 
 // ---------------------------------------------------------------- cataract
@@ -183,8 +185,8 @@ addEventListener('scroll', vowLit, { passive: true });
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(sm, 0, 0, W, H); g.fillStyle = 'rgba(226,222,205,.56)'; g.fillRect(0, 0, W, H);
   };
   const wipe = (x, y, r) => { g.globalCompositeOperation = 'destination-out'; const q = g.createRadialGradient(x, y, r * .25, x, y, r); q.addColorStop(0, 'rgba(0,0,0,.9)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-  const ready = () => { paint(); addEventListener('resize', () => { if (!sec.classList.contains('clear')) paint(); else [g, W, H] = fit(c); }); };
-  im.complete ? ready() : im.addEventListener('load', ready);
+  const ready = () => { paint(); onSize(sec, () => { if (!sec.classList.contains('clear')) paint(); else [g, W, H] = fit(c); }); };
+  im.complete && im.naturalWidth ? ready() : im.addEventListener('load', ready);
   // one deliberate act: the click clears the lens, and the words change to what that act means
   const clear = (x, y) => {
     if (!g || raf || sec.classList.contains('clear')) return; const t0 = performance.now(), D = reduced ? 1 : 2600, R = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.5;
@@ -206,7 +208,7 @@ const HOSP = [
 let hi = 1, ht = 0, stopped = false, hin = false;
 function hosp() {
   $('#htabs').innerHTML = HOSP.map((x, i) => `<button role="tab" type="button" id="ht${i}" aria-controls="hp${i}" data-i="${i}">${t(x.n)}<i></i></button>`).join('');
-  $('#hbody').innerHTML = HOSP.map((h, q) => `<div class="hp" id="hp${q}" role="tabpanel" aria-labelledby="ht${q}"><div class="hpic"><img src="${pic(h.i)}" alt="${t(h.n)}"></div><div class="hinfo"><p>${t(h.p)}</p>${h.v.map(([n, k]) => `<div class="svc"><b>${n}+</b><span>${t(S[k])}</span><div class="dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div></div>`).join('')}<div class="row"><a class="btn gold" href="tel:${h.tel}">${t(['Call', 'कॉल करा'])} ${h.tel}</a><button class="btn line" type="button" data-sheet="healthcare">${t(['Full details', 'सविस्तर माहिती'])}</button></div></div></div>`).join(''); goH(hi);
+  $('#hbody').innerHTML = HOSP.map((h, q) => `<div class="hp" id="hp${q}" role="tabpanel" aria-labelledby="ht${q}"><div class="hpic"><img src="${pic(h.i)}" alt="${t(['Jijau hospital, ', 'जिजाऊ रुग्णालय, '])}${t(h.n)}" loading="lazy"></div><div class="hinfo"><p>${t(h.p)}</p>${h.v.map(([n, k]) => `<div class="svc"><b>${n}+</b><span>${t(S[k])}</span><div class="dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div></div>`).join('')}<div class="row"><a class="btn gold" href="tel:${h.tel}">${t(['Call', 'कॉल करा'])} ${h.tel}</a><button class="btn line" type="button" data-sheet="healthcare">${t(['Full details', 'सविस्तर माहिती'])}</button></div></div></div>`).join(''); goH(hi);
 }
 function goH(i) { hi = i; ht = 0; $$('#htabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.lastElementChild.style.transform = ''; }); $$('.hp').forEach((p, k) => p.classList.toggle('on', k === i)); $('#hhold').textContent = stopped ? t(['Resume slideshow', 'पुन्हा सुरू करा']) : t(['Pause slideshow', 'स्लाइड थांबवा']); $('#hhold').setAttribute('aria-pressed', stopped); }
 // moves on every 4 seconds; waits while the pointer or keyboard focus is on it
@@ -277,7 +279,7 @@ onLang.push(hosp, () => {
   seen(svg, v => { if (v && !on) { on = true; tl = performance.now(); requestAnimationFrame(live); } else if (!v) on = false; }, { th: .1 });
   onLang.push(() => { $('#zoom').innerHTML = Z.map((q, i) => `<button type="button" data-i="${i}" aria-pressed="${i === z}">${t(q[0])}</button>`).join(''); $('#dispatch').textContent = ''; vb = target(); draw(); });
   $('#zoom').onclick = e => { const b = e.target.closest('button'); if (b) { clearVans(); last = null; $('#dispatch').textContent = ''; zoomTo(+b.dataset.i); } };
-  addEventListener('resize', () => { vb = target(); draw(); });
+  onSize(svg, () => { vb = target(); draw(); });
   // the real vehicle crosses the top of the section as you scroll
   $('#van').innerHTML = `<svg viewBox="0 0 640 286">${ambulance()}</svg>`; const van = $('#van'), wh = $$('.wh', van), bl = $('.bl', van); let vx = 0, vt = 0, don = false;
   const road = n => { if (!don) return; const r = $('#drive').getBoundingClientRect(), w = innerWidth, k = clamp((innerHeight - r.top) / (innerHeight + r.height)); vt = -van.clientWidth * .6 + k * (w * .95); vx += (vt - vx) * .07; van.style.transform = `translateX(${vx}px)`; wh.forEach(q => q.setAttribute('transform', `rotate(${vx * 1.7})`)); bl.setAttribute('opacity', Math.floor(n / 240) % 2 ? 1 : 0); requestAnimationFrame(road); };
@@ -318,7 +320,7 @@ onLang.push(hosp, () => {
   const sec = $('#crowd'), c = $('#people'), A = 4000, B = 8000, N = A + B; let g, W, H, on = false, st = -1, px = -999, py = -999, tl = 0;
   const P = new Float32Array(N * 2), T0 = new Float32Array(N * 2), T1 = new Float32Array(N * 2), T2 = new Float32Array(N * 2), R = Float32Array.from({ length: N }, Math.random); let T = T0;
   const word = (txt, n) => { // n evenly shuffled points inside the lettering
-    const o = document.createElement('canvas'), w = o.width = Math.round(W), h = o.height = Math.round(H), x = o.getContext('2d', { willReadFrequently: true }); let f = Math.min(W * .30, H * .46); x.font = `800 ${f}px Anek`; const m = x.measureText(txt).width; if (m > W * .86) f *= W * .86 / m; x.font = `800 ${f}px Anek`; x.textAlign = 'center'; x.fillText(txt, w / 2, h * .44 + f * .3);
+    const o = document.createElement('canvas'), w = o.width = Math.round(W), h = o.height = Math.round(H), x = o.getContext('2d', { willReadFrequently: true }); let f = Math.min(W * .30, H * .46); x.font = `750 ${f}px Anek`; const m = x.measureText(txt).width; if (m > W * .86) f *= W * .86 / m; x.font = `750 ${f}px Anek`; x.textAlign = 'center'; x.fillText(txt, w / 2, h * .44 + f * .3);
     const d = x.getImageData(0, 0, w, h).data; let area = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) area++; const s = Math.sqrt(area / n) * .985, out = []; for (let y = 0; y < h; y += s) for (let q = 0; q < w; q += s) if (d[(Math.floor(y) * w + Math.floor(q)) * 4 + 3] > 128) out.push([q + (Math.random() - .5) * s * .5, y + (Math.random() - .5) * s * .5]);
     for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; } return out;
   };
@@ -342,7 +344,7 @@ onLang.push(hosp, () => {
     g.globalAlpha = 1; requestAnimationFrame(loop);
   }
   sec.addEventListener('pointermove', e => { [px, py] = pos(e, c); }); sec.addEventListener('pointerleave', () => { px = -999; });
-  document.fonts.ready.then(() => document.fonts.load('800 100px Anek', '4,000+')).then(() => { setup(); addEventListener('resize', setup); seen(sec, v => { if (v && !on) { on = true; requestAnimationFrame(loop); } else if (!v) on = false; }); });
+  document.fonts.ready.then(() => document.fonts.load('750 100px Anek', '4,000+')).then(() => { setup(); onSize(sec.firstElementChild, setup); seen(sec, v => { if (v && !on) { on = true; requestAnimationFrame(loop); } else if (!v) on = false; }); });
 }
 
 // ---------------------------------------------------------------- embroidery: satin stitch in gold thread on khadi
@@ -350,7 +352,7 @@ onLang.push(hosp, () => {
   const box = $('#hoop'), c = $('#cloth'), o = $('#needle'); let g, n2, W, H, ST = [], left = [], on = false, head = [0, 0], tip = [0, 0], ptr = null, idle = 0, tl = 0, prev = null, acc = 0;
   function setup() {
     [g, W, H] = fit(c); [n2] = fit(o); ST = []; let f = H * .92; const cv = document.createElement('canvas'), w = cv.width = Math.round(W), h = cv.height = Math.round(H), x = cv.getContext('2d', { willReadFrequently: true });
-    x.font = `800 ${f}px Anek`; const m = x.measureText('1,00,000+').width; if (m > W * .94) { f *= W * .94 / m; x.font = `800 ${f}px Anek`; } x.textBaseline = 'alphabetic'; const tw = x.measureText('1,00,000+').width, x0 = (W - tw) / 2, y0 = H / 2 + f * .34; x.fillText('1,00,000+', x0, y0);
+    x.font = `750 ${f}px Anek`; const m = x.measureText('1,00,000+').width; if (m > W * .94) { f *= W * .94 / m; x.font = `750 ${f}px Anek`; } x.textBaseline = 'alphabetic'; const tw = x.measureText('1,00,000+').width, x0 = (W - tw) / 2, y0 = H / 2 + f * .34; x.fillText('1,00,000+', x0, y0);
     // tailor's chalk outline
     g.font = x.font; g.setLineDash([5, 5]); g.lineWidth = 1.2; g.strokeStyle = '#8a7a5a90'; g.strokeText('1,00,000+', x0, y0); g.setLineDash([]);
     const d = x.getImageData(0, 0, w, h).data, ink = (a, b) => a >= 0 && b >= 0 && a < w && b < h && d[(Math.floor(b) * w + Math.floor(a)) * 4 + 3] > 120, th = Math.max(1.7, f / 118), sl = -.32, max = f * .125; let gx = x0;
@@ -379,7 +381,7 @@ onLang.push(hosp, () => {
     if (!reduced) requestAnimationFrame(loop);
   }
   box.addEventListener('pointermove', e => { ptr = pos(e, box); }); box.addEventListener('pointerdown', e => { ptr = pos(e, box); }); ['pointerleave', 'pointercancel'].forEach(v => box.addEventListener(v, () => { ptr = null; }));
-  document.fonts.ready.then(() => document.fonts.load('800 100px Anek', '1,0+')).then(() => { setup(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; setup(); } }); seen(box, v => { if (v && !on) { on = true; tl = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false; }, { th: .2 }); });
+  document.fonts.ready.then(() => document.fonts.load('750 100px Anek', '1,0+')).then(() => { setup(); let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; setup(); } }); seen(box, v => { if (v && !on) { on = true; tl = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false; }, { th: .2 }); });
   onLang.push(() => {
     $('#tools').innerHTML = [['2,900+', ['sewing machines given to women in need', 'गरजू महिलांना शिलाई मशीन']], ['2,700+', ['flour mills (gharghanti) for home businesses', 'गरजू महिलांना घरघंटी']], ['16+', ['leaf-plate (patravali) making machines', 'पत्रावळी बनवण्याची यंत्रे']], ['10,000+', ['ASHA workers, health workers and policewomen honoured with a Paithani every year', 'आशा सेविका, आरोग्य कर्मचारी व महिला पोलिसांचा दरवर्षी पैठणी देऊन सन्मान']]].map(x => `<li><b>${x[0]}</b>${t(x[1])}</li>`).join('');
     $('#learn').textContent = t(['Free courses include mehendi, beauty parlour skills, personality development, cake making, aari work and sewing.', 'मोफत प्रशिक्षण: मेहंदी, ब्युटी पार्लर, व्यक्तिमत्त्व विकास, केक बनविणे, आरी वर्क आणि शिवणकाम.']);
@@ -410,7 +412,7 @@ onLang.push(hosp, () => {
 }
 
 // ---------------------------------------------------------------- photos
-let set = DATA.photos, at = 0;
+let set = DATA.photos, at = 0, still = reduced;
 const light = $('#light');
 const showP = i => { at = (i + set.length) % set.length; $('#light-i').src = pic(set[at][0]); $('#light-i').alt = CAT[set[at][1]][0]; };
 const openP = (list, i) => { set = list; showP(i); light.showModal(); };
@@ -420,7 +422,7 @@ const CAT = { all: ['Everything', 'सर्व'], community: ['Schools & commun
 $$('[data-strip]').forEach(s => { const l = DATA.photos.filter(p => p[1] === s.dataset.strip); const one = h => l.map((p, i) => `<button type="button" data-i="${i}"${h} aria-label="${CAT[p[1]][0]} photo ${i + 1}"><img src="${pic(p[0], 't')}" alt="" loading="lazy" width="${Math.round(210 * p[2])}" height="210"></button>`).join(''); s.innerHTML = one('') + (reduced ? '' : one(' tabindex="-1" aria-hidden="true"')); s.onclick = e => { const b = e.target.closest('button'); if (b) openP(l, +b.dataset.i); }; 
   // drifts on its own in a loop; waits under the pointer, a finger or keyboard focus
   if (reduced) return; let on = false, x = 0, last = 0, wait = 0; const half = () => s.children[l.length].offsetLeft - s.children[0].offsetLeft;
-  const go = n => { if (!on) return; const dt = Math.min(60, n - last); last = n; if (Math.abs(s.scrollLeft - x) > 2) x = s.scrollLeft; if (n > wait && !s.matches(':hover') && !s.contains(document.activeElement) && !$$('dialog').some(d => d.open)) { x += dt * .045; const h = half(); if (h > 0 && x >= h) x -= h; s.scrollLeft = x; } requestAnimationFrame(go); };
+  const go = n => { if (!on) return; const dt = Math.min(60, n - last); last = n; if (Math.abs(s.scrollLeft - x) > 2) x = s.scrollLeft; if (!still && n > wait && !s.matches(':hover') && !s.contains(document.activeElement) && !$$('dialog').some(d => d.open)) { x += dt * .045; const h = half(); if (h > 0 && x >= h) x -= h; s.scrollLeft = x; } requestAnimationFrame(go); };
   ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(v => s.addEventListener(v, () => { wait = performance.now() + 1800; }, { passive: true }));
   seen(s, v => { if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(go); } else if (!v) on = false; });
 });
@@ -431,12 +433,14 @@ $$('[data-n]').forEach(b => { if (reduced) return; const N = +b.dataset.n; seen(
   const pick = c => { cat = c; list = DATA.photos.filter(p => c === 'all' || p[1] === c); if (c === 'all') list = list.map((p, i) => [p, (i * 7919) % 401]).sort((a, b) => a[1] - b[1]).map(p => p[0]); pool.forEach(n => n.remove()); pool.clear(); lay(); };
   onLang.push(() => { $('#gchips').innerHTML = Object.keys(CAT).map(k => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${t(CAT[k])}</button>`).join(''); });
   $('#gchips').onclick = e => { const b = e.target.closest('button'); if (b) { pick(b.dataset.c); $$('#gchips button').forEach(q => q.setAttribute('aria-pressed', q === b)); } };
+  const say = () => { $('#still').textContent = still ? t(['Start movement', 'हालचाल सुरू करा']) : t(['Pause movement', 'हालचाल थांबवा']); $('#still').setAttribute('aria-pressed', still); };
+  $('#still').onclick = () => { still = !still; say(); }; onLang.push(say);
   function lay() {
     const W = w.clientWidth, H = w.clientHeight; CW = W < 700 ? 190 : 300; CH = W < 700 ? 150 : 220; const G = 10, want = new Set(), rows = Math.ceil(H / CH) + 1;
-    for (let c = Math.floor(-x / CW) - 1; c <= Math.ceil((W - x) / CW); c++) { const off = mod(c, 2) * CH * .5; for (let r = Math.floor((-y - off) / CH) - 1; r <= Math.floor((-y - off) / CH) + rows; r++) { const k = c + ',' + r; want.add(k); let n = pool.get(k); if (!n) { n = document.createElement('button'); n.type = 'button'; n.tabIndex = -1; const i = mod(c * 37 + r * 23, list.length); n.dataset.i = i; n.style.width = CW - G + 'px'; n.style.height = CH - G + 'px'; n.innerHTML = `<img src="${pic(list[i][0], 't')}" alt="" draggable="false">`; w.append(n); pool.set(k, n); } n.style.transform = `translate(${c * CW + x}px,${r * CH + off + y}px)`; } }
+    for (let c = Math.floor(-x / CW) - 1; c <= Math.ceil((W - x) / CW); c++) { const off = mod(c, 2) * CH * .5; for (let r = Math.floor((-y - off) / CH) - 1; r <= Math.floor((-y - off) / CH) + rows; r++) { const k = c + ',' + r; want.add(k); let n = pool.get(k); if (!n) { n = document.createElement('button'); n.type = 'button'; n.tabIndex = -1; n.setAttribute('aria-label', 'Open photo'); const i = mod(c * 37 + r * 23, list.length); n.dataset.i = i; n.style.width = CW - G + 'px'; n.style.height = CH - G + 'px'; n.innerHTML = `<img src="${pic(list[i][0], 't')}" alt="" draggable="false">`; w.append(n); pool.set(k, n); } n.style.transform = `translate(${c * CW + x}px,${r * CH + off + y}px)`; } }
     pool.forEach((n, k) => { if (!want.has(k)) { n.remove(); pool.delete(k); } });
   }
-  function loop() { if (!on) return; if (!down) { x += vx; y += vy; vx += ((reduced ? 0 : -.35) - vx) * .03; vy += ((reduced ? 0 : -.12) - vy) * .03; } if (!reduced || Math.abs(vx) + Math.abs(vy) > .01) lay(); requestAnimationFrame(loop); }
+  function loop() { if (!on) return; if (!down) { x += vx; y += vy; vx += ((still ? 0 : -.35) - vx) * .03; vy += ((still ? 0 : -.12) - vy) * .03; } if (!still || Math.abs(vx) + Math.abs(vy) > .01) lay(); requestAnimationFrame(loop); }
   w.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; moved = 0; w.classList.add('drag'); });
   addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down[0], dy = e.clientY - down[1]; moved += Math.abs(dx) + Math.abs(dy); x += dx; y += dy; vx = dx; vy = dy; down = [e.clientX, e.clientY]; lay(); });
   ['pointerup', 'pointercancel'].forEach(v => addEventListener(v, () => { down = null; w.classList.remove('drag'); }));
@@ -473,7 +477,7 @@ const openV = (id, v) => { $('#vbox').classList.toggle('v', !!v); if (playV($('#
   b.onclick = () => open(ul.hidden); ul.onclick = e => { const l = e.target.closest('li'); if (l) choose($$('li', ul).indexOf(l)); }; ul.onpointermove = e => { const l = e.target.closest('li'); if (l) { const i = $$('li', ul).indexOf(l); if (i !== hot) mark(i); } };
   ul.onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); mark(hot + d); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(hot); } else if (e.key === 'Escape') { open(false); b.focus(); } else if (e.key === 'Tab') open(false); };
   b.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } }; addEventListener('pointerdown', e => { if (!e.target.closest('.pick')) open(false); });
-  $('#vol').onsubmit = e => { e.preventDefault(); const d = new FormData(e.target); location.href = `mailto:jijaucsr.com@gmail.com?subject=${encodeURIComponent('Volunteer: ' + d.get('name'))}&body=${encodeURIComponent(`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nHow I would like to help: ${d.get('how') || '-'}`)}`; };
+  $('#vol').onsubmit = e => { e.preventDefault(); $('#volmsg').innerHTML = t(['If no email app opened, call our office on ', 'ईमेल अ‍ॅप उघडले नाही तर कार्यालयाला कॉल करा: ']) + '<a href="tel:7798856788">7798856788</a>.'; const d = new FormData(e.target); location.href = `mailto:jijaucsr.com@gmail.com?subject=${encodeURIComponent('Volunteer: ' + d.get('name'))}&body=${encodeURIComponent(`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nHow I would like to help: ${d.get('how') || '-'}`)}`; };
 }
 
 // ---------------------------------------------------------------- full-text sheets

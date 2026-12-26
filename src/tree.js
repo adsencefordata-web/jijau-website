@@ -251,7 +251,7 @@ export function createTree(canvas, { map, reduced }) {
       const l = p.clone().addScaledVector(side, portrait ? 0 : -2.7 * Math.min(1.2, camera.aspect / 1.6)); l.y = portrait ? 1.1 : 3.7; return [c, l];
     }
     if (i === 6) return portrait ? [V(0, .9, 55), V(0, .9, 0)] : [V(-4.9, 7.75, 30.5), V(-4.9, 7.75, 0)];
-    return portrait ? [V(0, 3, 44), V(0, 13, 0)] : [V(0, 2.4, 30), V(0, 8.4, 0)];
+    return portrait ? [V(0, 3, 44), V(0, 13, 0)] : [V(0, 3, 38), V(0, 11.6, 0)];
   }
   const A = V(0, 0, 0);
   function frame(now) {

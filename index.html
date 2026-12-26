@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jijau Sanstha | एक आधारवड</title>
-<meta name="description" content="Free schools, hospitals, ambulances, libraries and training across Konkan. Jijau Shaikshanik & Samajik Sanstha, Maharashtra.">
-<meta name="theme-color" content="#0c1424">
-<link rel="icon" href="img/logo-white.webp">
-<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem("jijau-theme")==="day")document.documentElement.classList.add("day")}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=1798297584">
+<title>Jijau Shaikshanik & Samajik Sanstha | एक आधारवड</title>
+<meta name="description" content="A registered public trust founded in 2008. Free hospitals, schools, ambulances, libraries and training for families across Konkan, Maharashtra.">
+<meta name="theme-color" content="#fbf8f1">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Jijau Shaikshanik & Samajik Sanstha | एक आधारवड"><meta property="og:description" content="Free hospitals, schools, ambulances, libraries and training for families across Konkan."><meta property="og:url" content="https://adsencefordata-web.github.io/jijau-website/"><meta property="og:image" content="https://adsencefordata-web.github.io/jijau-website/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Jijau Shaikshanik & Samajik Sanstha","alternateName":["Jijau Sanstha","जिजाऊ शैक्षणिक व सामाजिक संस्था"],"url":"https://jijausanstha.com/","foundingDate":"2008","founder":{"@type":"Person","name":"Nilesh Bhagwan Sambare"},"telephone":"+917798856788","address":{"@type":"PostalAddress","streetAddress":"Zadpoli, Post Onde, Taluka Vikramgad","addressLocality":"Palghar","addressRegion":"Maharashtra","addressCountry":"IN"},"areaServed":["Palghar","Thane","Raigad","Ratnagiri","Sindhudurg"],"sameAs":["https://www.youtube.com/@jijausanstha","https://www.instagram.com/jijausanstha/","https://www.facebook.com/jijausanstha"]}</script>
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/anek-deva.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("jijau-theme")==="night")document.documentElement.classList.remove("day")}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css?v=1798299908">
 </head>
 <body>
+<noscript><p class="nojs">Jijau Sanstha. Free ambulance, 24 hours: <a href="tel:9689148614">9689148614</a>. Main office: <a href="tel:7798856788">7798856788</a>. Turn on JavaScript to see the full site.</p></noscript>
 <a class="skip" href="#main" data-mr="मुख्य मजकुराकडे जा">Skip to content</a>
 <div id="sky" aria-hidden="true"></div>
 <canvas id="tree" aria-hidden="true"></canvas>
@@ -19,7 +22,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Jijau Sanstha, back to top"><img src="img/logo-white.webp" alt="" width="45" height="60"></a>
   <nav id="menu" aria-label="Main">
-    <a href="#about" data-mr="संस्था">Who we are</a>
+    <a href="#about" data-mr="संस्था">The sanstha</a>
     <a href="#health" data-mr="आरोग्य">Healthcare</a>
     <a href="#education" data-mr="शिक्षण">Education</a>
     <a href="#careers" data-mr="करिअर">Careers</a>
@@ -42,15 +45,16 @@
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-in">
-    <h1><span lang="mr">एक <br>आधारवड</span></h1>
+    <h1><span class="org" data-mr="जिजाऊ शैक्षणिक व सामाजिक संस्था">Jijau Shaikshanik & Samajik Sanstha</span> <span class="tag" lang="mr">एक <br>आधारवड</span></h1>
     <p class="hero-sub" data-mr="कोकणातील प्रत्येक कुटुंबासाठी आधार देणारा वटवृक्ष.">A banyan tree that shelters the families of Konkan.</p>
-    <p class="hero-lede" data-mr="मोफत शाळा, रुग्णालये, रुग्णवाहिका, अभ्यासिका, कृषी विकास आणि कौशल्य प्रशिक्षण, दोन दशकांपासून.">For two decades: free schools, hospitals, ambulances, libraries, farm guidance and skill training.</p>
+    <p class="hero-lede" data-mr="२००८ पासून कार्यरत नोंदणीकृत सार्वजनिक न्यास. मोफत रुग्णालये, शाळा, रुग्णवाहिका, अभ्यासिका, कृषी मार्गदर्शन आणि कौशल्य प्रशिक्षण.">A registered public trust, at work since 2008. Free hospitals, schools, ambulances, libraries, farm guidance and skill training.</p>
     <div class="row">
       <a class="btn gold" href="#help" data-mr="मोफत मदत मिळवा">Find free help</a>
-      <button class="btn line" id="song" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4v16l13-8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span data-mr="जय जिजाऊ गीत ऐका">Play the Jay Jijau song</span></button>
+      <a class="btn line" href="#join" data-mr="कार्याला हातभार लावा">Support our work</a>
+      <button class="btn quiet" id="song" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4v16l13-8z"/><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span data-mr="जय जिजाऊ गीत ऐका">Play the Jay Jijau song</span></button>
     </div>
   </div>
-  <p class="leafnote" data-mr="या झाडाला २०,००० पाने आहेत. जिजाऊच्या उपक्रमांतून शिकलेल्या प्रत्येक विद्यार्थ्यासाठी एक. पाने हलवून पाहा.">20,000 leaves, one for every student who has learned with Jijau. Move through them.</p>
+  <p class="leafnote" data-mr="या झाडाला २०,००० पाने आहेत. जिजाऊच्या उपक्रमांतून शिकलेल्या प्रत्येक विद्यार्थ्यासाठी एक.">20,000 leaves, one for every student who has learned with Jijau.</p>
 </section>
 
 <section class="roots" id="roots" aria-label="Our five programmes">
@@ -60,7 +64,7 @@
     <div class="mapstep" id="mapstep">
       <h2 data-mr="पाच जिल्ह्यांत रुजलेले">Rooted in five districts</h2>
       <div class="dists" id="dists"></div>
-      <div class="glimpse" id="glimpse" aria-live="polite"></div>
+      <div class="glimpse" id="glimpse"></div>
     </div>
     <div id="pins" aria-hidden="true"></div>
   </div>
@@ -68,31 +72,50 @@
 
 <div class="solid">
 <section class="about" id="about">
+  <div class="wrap record" id="sanstha">
+    <div class="rec-top">
+      <div><h2 data-mr="जिजाऊ शैक्षणिक व सामाजिक संस्थेविषयी">About the sanstha</h2>
+        <p class="mission" data-mr="वंचित समुदायांना मोफत आरोग्यसेवा, दर्जेदार शिक्षण आणि उपजीविकेच्या संधी मिळवून देत शाश्वत आणि सर्वसमावेशक विकास घडवणे, हे आमचे ध्येय.">Our mission is to create sustainable and inclusive development by ensuring access to free healthcare, quality education and livelihood opportunities for underserved communities.</p>
+        <button class="btn ink" data-sheet="about" type="button" data-mr="आमच्याविषयी अधिक वाचा">Read more about us</button></div>
+      <dl class="facts">
+        <div><dt data-mr="स्थापना">Founded</dt><dd data-mr="२००८">2008</dd></div>
+        <div><dt data-mr="अध्यक्षा">Chairman</dt><dd data-mr="सौ. भावनादेवी भगवान सांबरे">Mrs. Bhavnadevi Bhagwan Sambare</dd></div>
+        <div><dt data-mr="संस्थापक">Founder</dt><dd data-mr="श्री. निलेश भगवान सांबरे">Shri Nilesh Bhagwan Sambare</dd></div>
+        <div><dt data-mr="नोंदणी">Registration</dt><dd data-mr="सार्वजनिक न्यास, क्र. एफ/१८१०६/ठाणे">Public trust, No. F/18106/Thane</dd></div>
+        <div><dt data-mr="मुख्य कार्यालय">Head office</dt><dd data-mr="झडपोली, ता. विक्रमगड, जि. पालघर">Zadpoli, Vikramgad, Palghar</dd></div>
+      </dl>
+    </div>
+    <div class="year">
+      <div class="year-h"><h3 data-mr="२०२५-२६ या वर्षातील कार्य">Our work in 2025-26</h3><a href="media/annual-report-2025-26.pdf" target="_blank" data-mr="वार्षिक अहवाल व लेखे पाहा (PDF, ४ MB)">Read the annual report and accounts (PDF, 4 MB)</a></div>
+      <ul><li><b>1,81,800</b><span data-mr="रुग्णांना आरोग्य शिबिरांत सेवा">patients served at health camps</span></li><li><b>3,656</b><span data-mr="विद्यार्थी मोफत CBSE शाळांत">students in our free CBSE schools</span></li><li><b>11,886</b><span data-mr="महिलांना प्रशिक्षण">women trained</span></li><li><b>759</b><span data-mr="पोलीस अकादमीतील विद्यार्थ्यांची निवड">police academy students selected</span></li><li><b>50,000+</b><span data-mr="झाडे कोकणात लावली">trees planted in Konkan</span></li></ul>
+    </div>
+  </div>
   <div class="story" id="story"><div class="story-stick">
     <div class="wrap story-in">
       <div class="chaps">
         <article class="chap"><h2 data-mr="एका गावातून सुरुवात">It began in a single village</h2>
           <p class="big" data-mr="निलेश भगवान सांबरे यांचा जन्म पालघर जिल्ह्यातील एका शेतकरी कुटुंबात झाला.">Nilesh Bhagwan Sambare was born into a farming family in Palghar district.</p></article>
-        <article class="chap"><h2 data-mr="व्यवसायाचा नफा, समाजासाठी">A builder who gave the profit away</h2>
+        <article class="chap"><h2 data-mr="व्यवसायाचा नफा, समाजासाठी">Business profit, returned to society</h2>
           <p class="big" data-mr="स्थापत्य अभियांत्रिकीमधील पदविका आणि कला शाखेतील पदवी घेतल्यानंतर त्यांनी बांधकाम व्यवसाय उभारला. त्यातून मिळणारा नफा त्यांनी समाजाचे ऋण फेडण्याचे माध्यम मानले.">After a Diploma in Civil Engineering and a Bachelor of Arts, he built a construction business and treated its profits as a means of giving back to society.</p></article>
         <article class="chap"><h2 data-mr="आज त्याची सावली संपूर्ण कोकणावर">Now its shade covers Konkan</h2>
           <p class="big" data-mr="त्यांच्या नेतृत्वाखाली एका गावातून सुरू झालेली संस्था आज मोफत शाळा, रुग्णालये, दवाखाने, अभ्यासिका आणि प्रशिक्षण केंद्रांचे जाळे बनली आहे.">Under his leadership, one village’s effort has grown into a network of free schools, hospitals, clinics, libraries and training centres.</p>
           <ul class="mini"><li><b>3</b><span data-mr="रुग्णालये">hospitals</span></li><li><b>10</b><span data-mr="शाळा">schools</span></li><li><b>35</b><span data-mr="रुग्णवाहिका">ambulances</span></li><li><b>54</b><span data-mr="अभ्यासिका">libraries</span></li></ul>
-          <div class="row"><button class="btn ink" data-sheet="about" type="button" data-mr="आम्ही कोण आहोत">Read who we are</button><button class="btn inkline" data-play="SYS9rZoBdR4" type="button" data-mr="त्यांचे जोश Talk पाहा">Watch his Josh Talk</button></div></article>
+          <div class="row"><button class="btn ink" data-play="SYS9rZoBdR4" type="button" data-mr="त्यांचे जोश Talk पाहा">Watch his Josh Talk</button></div></article>
       </div>
       <figure class="stage" id="stage">
         <svg id="rings" viewBox="0 0 800 800" aria-hidden="true"></svg>
-        <img src="img/pair.webp" alt="Nilesh Bhagwan Sambare, founder of Jijau Sanstha" id="pair">
+        <img src="img/pair.webp" loading="lazy" width="784" height="800" alt="Nilesh Bhagwan Sambare, founder of Jijau Sanstha" id="pair">
         <canvas id="grainp" aria-hidden="true"></canvas>
         <figcaption data-mr="मा. श्री. निलेश भगवान सांबरे (आप्पा), संस्थापक">Hon. Shri Nilesh Bhagwan Sambare (Appa), Founder</figcaption>
       </figure>
     </div>
   </div></div>
   <blockquote class="wrap vow" id="vow" data-mr="मी माझ्या समाजाचा ऋणी आहे; मानवसेवा हीच माझ्यासाठी सर्वोच्च भक्ती आहे.">I am indebted to my society; serving humanity is my greatest devotion.</blockquote>
+  <p class="wrap vow-by" data-mr="निलेश भगवान सांबरे, संस्थापक">Nilesh Bhagwan Sambare, Founder</p>
 </section>
 
 <section class="sight" id="health">
-  <img class="sight-img" src="img/f/heal25.webp" alt="Patients at a Jijau eye-care camp">
+  <img class="sight-img" src="img/f/heal25.webp" loading="lazy" alt="Patients at a Jijau eye-care camp">
   <canvas id="fog" aria-hidden="true"></canvas>
   <div class="sight-txt" id="sighttxt" aria-live="polite">
     <div class="before"><h2 data-mr="मोतीबिंदू झालेल्या व्यक्तीला जग असे दिसते">This is how a person with a cataract sees the world</h2>
@@ -106,7 +129,7 @@
 
 <section class="hosp" id="hospitals">
   <div class="wrap">
-    <h2 data-mr="तीन रुग्णालये. बिल नाही.">Three hospitals. No bill.</h2>
+    <h2 data-mr="तीन मोफत मल्टिस्पेशालिटी रुग्णालये">Three free multispeciality hospitals</h2>
     <p class="intro" data-mr="प्रत्येकी १३० हून अधिक खाटा, २४ तास, वर्षाचे ३६५ दिवस. उपचार, शस्त्रक्रिया, तपासण्या आणि औषधे मोफत. खालील प्रत्येक ठिपका म्हणजे एका सामान्य दिवशी सेवा मिळालेली एक व्यक्ती.">130+ beds each, open 24 hours, 365 days a year. Treatment, surgery, tests and medicines are free. Every dot below is one person seen on a typical day.</p>
     <div class="tabbar"><div class="tabs" role="tablist" id="htabs"></div><button class="hold" id="hhold" type="button" aria-pressed="false"></button></div>
     <div class="hbody" id="hbody"></div>
@@ -118,7 +141,7 @@
   <div class="drive" id="drive" aria-hidden="true"><div class="van" id="van"></div></div>
   <div class="wrap amb-grid">
     <div class="amb-txt">
-      <h2 data-mr="प्रत्येक सेकंद महत्त्वाचा">Every second matters</h2>
+      <h2 data-mr="मोफत रुग्णवाहिका, २४ तास">Free ambulances, 24 hours a day</h2>
       <p data-mr="३५ मोफत रुग्णवाहिका २४ तास तयार. आतापर्यंत ३०,००० हून अधिक रुग्णांना मदत.">35 free ambulances stand ready 24 hours a day. They have already carried more than 30,000 patients.</p>
       <a class="bigcall" href="tel:9689148614"><span data-mr="रुग्णवाहिका हवी आहे? आत्ता कॉल करा">Need an ambulance? Call now</span><b>9689148614</b></a>
       <p class="dispatch" id="dispatch" aria-live="off"></p>
@@ -190,8 +213,8 @@
 </section>
 
 <section class="gal" id="gallery">
-  <div class="wrap gal-head"><h2 data-mr="फोटोंची भिंत">The wall of days</h2><p data-mr="कोणत्याही दिशेने ओढा. मोठा करण्यासाठी फोटोवर टॅप करा.">Drag in any direction. Tap a photo to open it.</p><div class="chips" id="gchips"></div></div>
-  <div class="wall" id="wall" tabindex="0" role="application" aria-label="Photo wall. Use arrow keys to move."></div>
+  <div class="wrap gal-head"><h2 data-mr="छायाचित्रांतून आमचे कार्य">Our work in photographs</h2><p data-mr="कोणत्याही दिशेने ओढा. मोठा करण्यासाठी फोटोवर टॅप करा.">Drag in any direction. Tap a photo to open it.</p><div class="gal-bar"><div class="chips" id="gchips"></div><button class="hold" id="still" type="button" aria-pressed="false"></button></div></div>
+  <div class="wall" id="wall" tabindex="0" role="group" aria-label="Photo wall. Use arrow keys to move, Enter to open."></div>
 </section>
 
 <section class="tv" id="videos">
@@ -207,19 +230,19 @@
 
 <section class="help" id="help">
   <div class="wrap">
-    <h2 data-mr="तुम्हाला काय हवे आहे?">What do you need?</h2>
+    <h2 data-mr="आम्ही तुम्हाला कशी मदत करू शकतो?">How can we help you?</h2>
     <div class="ask"><span id="needl" data-mr="मला हवे आहे">I need</span> <div class="pick"><button type="button" id="need" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="needl need"></button><ul id="needs" role="listbox" tabindex="-1" aria-labelledby="needl" hidden></ul></div></div>
     <div class="answer" id="answer" aria-live="polite"></div>
     <div class="cols">
       <div><h3 data-mr="भेट द्या">Visit us</h3><p data-mr="झडपोली, पोस्ट ओंदे, तालुका विक्रमगड, जिल्हा पालघर, महाराष्ट्र, भारत.">Zadpoli, Post Onde, Taluka Vikramgad, District Palghar, Maharashtra, India.</p><p><a href="tel:7798856788">7798856788</a><br><a href="mailto:jijaucsr.com@gmail.com">jijaucsr.com@gmail.com</a></p></div>
-      <div><h3 data-mr="वार्षिक अहवाल">Annual reports</h3><p data-mr="कायद्याने बंधनकारक नसतानाही आम्ही अहवाल प्रकाशित करतो.">We publish these even when the law does not ask us to.</p>
+      <div><h3 data-mr="वार्षिक अहवाल">Annual reports</h3><p data-mr="आमचे कार्य आणि लेखे सर्वांसाठी खुले आहेत.">Our work and accounts, open for anyone to read.</p>
         <ul class="reports"><li><a href="media/annual-report-2025-26.pdf" target="_blank">2025-2026 <small>PDF, 4 MB</small></a></li><li><a href="media/annual-report-2024-25.pdf" target="_blank">2024-2025 <small>PDF, 4 MB</small></a></li><li><a href="https://jijausanstha.com/wp-content/uploads/2026/12/ANNUAL-REPORT_JIJAU.pdf" target="_blank" rel="noopener">2023-2025 <small>PDF, 124 MB</small></a></li></ul></div>
       <form id="vol"><h3 data-mr="स्वयंसेवक व्हा">Become a volunteer</h3>
         <label><span data-mr="नाव">Name</span><input name="name" required autocomplete="name"></label>
-        <label><span data-mr="फोन">Phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+        <label><span data-mr="फोन">Phone</span><input name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ ]{10,15}" title="10-digit phone number"></label>
         <label><span data-mr="तुम्ही कशी मदत करू शकता?">How would you like to help?</span><input name="how"></label>
         <button class="btn ink" type="submit" data-mr="ईमेल तयार करा">Write the email</button>
-        <p class="fine" data-mr="तुमचे ईमेल अ‍ॅप तयार संदेशासह उघडेल.">Your email app opens with the message ready to send.</p></form>
+        <p class="fine" data-mr="तुमचे ईमेल अ‍ॅप तयार संदेशासह उघडेल.">Your email app opens with the message ready to send.</p><p id="volmsg" role="status"></p></form>
     </div>
   </div>
 </section>
@@ -229,10 +252,13 @@
   <div class="fin-in">
     <h2 data-mr="या सावलीत सर्वांसाठी जागा आहे">There is room in this shade for everyone</h2>
     <p data-mr="मोफत शिक्षण, आरोग्य आणि स्वावलंबनाच्या कार्यात सहभागी व्हा.">Help carry free education, healthcare and self-reliance to the next family.</p>
-    <div class="row center"><a class="btn gold" href="mailto:jijaucsr.com@gmail.com?subject=I%20would%20like%20to%20support%20Jijau%20Sanstha" data-mr="देणगीसाठी संपर्क करा">Talk to us about giving</a><a class="btn line" href="#help" data-mr="स्वयंसेवक व्हा">Become a volunteer</a></div>
+    <div class="row center"><a class="btn gold" href="mailto:jijaucsr.com@gmail.com?subject=I%20would%20like%20to%20support%20Jijau%20Sanstha" data-mr="देणगीसाठी ईमेल करा">Email us about giving</a><a class="btn card" href="tel:7798856788"><span data-mr="कार्यालय">Call the office</span> 7798856788</a><a class="btn card" href="#vol" data-mr="स्वयंसेवक व्हा">Become a volunteer</a></div>
   </div>
-  <footer><img src="img/logo-white.webp" alt="Jijau Sanstha" width="67" height="90"><p data-mr="© २०२६ जिजाऊ शैक्षणिक व सामाजिक संस्था, महाराष्ट्र">© 2026 Jijau Shaikshanik & Samajik Sanstha, Maharashtra</p>
-  <p class="socials"><a href="https://www.youtube.com/@jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.500A3 3 0 0 0 1 7.200 31 31 0 0 0 .600 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.500 8.900.500 8.900.500s7 0 8.900-.500a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .400-4.800 31 31 0 0 0-.400-4.800zM9.700 15.300V8.700l6 3.300z"/></svg><b>YouTube</b></a><a href="https://www.instagram.com/jijausanstha/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg><b>Instagram</b></a><a href="https://www.facebook.com/jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.200 2.200.200v2.500h-1.300c-1.200 0-1.600.800-1.600 1.600V12h2.800l-.400 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg><b>Facebook</b></a><a href="https://x.com/sambare_nilesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 2.500h3.300l-7.200 8.200 8.500 11.300h-6.700l-5.200-6.900L4.900 22H1.600l7.700-8.800L1.200 2.500H8l4.700 6.300zm-1.200 17.500h1.800L7 4.400H5z"/></svg><b>X, founder Nilesh Sambare</b></a></p><p><a href="media/jay-jijau.mp3" download data-mr="गीत डाउनलोड करा">Download the song</a></p></footer>
+  <footer><img src="img/logo-white.webp" alt="Jijau Sanstha" width="67" height="90"><p class="fname" data-mr="जिजाऊ शैक्षणिक व सामाजिक संस्था, महाराष्ट्र">Jijau Shaikshanik & Samajik Sanstha, Maharashtra</p>
+  <p data-mr="सार्वजनिक न्यास नोंदणी क्र. एफ/१८१०६/ठाणे. स्थापना २००८.">Registered public trust, No. F/18106/Thane. Founded 2008.</p>
+  <p data-mr="झडपोली, पोस्ट ओंदे, ता. विक्रमगड, जि. पालघर, महाराष्ट्र">Zadpoli, Post Onde, Taluka Vikramgad, District Palghar, Maharashtra</p>
+  <p class="flinks"><a href="#sanstha" data-mr="संस्थेविषयी">About the sanstha</a><a href="media/annual-report-2025-26.pdf" target="_blank" data-mr="वार्षिक अहवाल">Annual report</a><a href="#help" data-mr="संपर्क">Contact</a><a href="media/jay-jijau.mp3" download data-mr="जय जिजाऊ गीत">Jay Jijau song</a></p>
+  <p class="socials"><a href="https://www.youtube.com/@jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.500A3 3 0 0 0 1 7.200 31 31 0 0 0 .600 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.500 8.900.500 8.900.500s7 0 8.900-.500a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .400-4.800 31 31 0 0 0-.400-4.800zM9.700 15.300V8.700l6 3.300z"/></svg><b>YouTube</b></a><a href="https://www.instagram.com/jijausanstha/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 2h9A5.500 5.500 0 0 1 22 7.500v9a5.500 5.500 0 0 1-5.500 5.500h-9A5.500 5.500 0 0 1 2 16.500v-9A5.500 5.500 0 0 1 7.500 2zm0 2A3.500 3.500 0 0 0 4 7.500v9A3.500 3.500 0 0 0 7.500 20h9a3.500 3.500 0 0 0 3.500-3.500v-9A3.500 3.500 0 0 0 16.500 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.300-3.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z"/></svg><b>Instagram</b></a><a href="https://www.facebook.com/jijausanstha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.200 2.200.200v2.500h-1.300c-1.200 0-1.600.800-1.600 1.600V12h2.800l-.400 2.900h-2.400v7A10 10 0 0 0 22 12z"/></svg><b>Facebook</b></a><a href="https://x.com/sambare_nilesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.200 2.500h3.300l-7.200 8.200 8.500 11.300h-6.700l-5.200-6.900L4.900 22H1.600l7.700-8.800L1.200 2.500H8l4.700 6.300zm-1.200 17.500h1.800L7 4.400H5z"/></svg><b>X, founder Nilesh Sambare</b></a></p><p class="copy" data-mr="© २०२६ जिजाऊ शैक्षणिक व सामाजिक संस्था">© 2026 Jijau Shaikshanik & Samajik Sanstha</p></footer>
 </section>
 </main>
 
@@ -241,6 +267,6 @@
 <dialog class="light" id="vdlg" aria-label="Video"><div class="vbox" id="vbox"></div><div class="light-bar"><button type="button" data-close data-mr="बंद करा">Close</button></div></dialog>
 <audio id="hope" src="media/hope.mp3" preload="none" loop></audio>
 <audio id="audio" src="media/jay-jijau.mp3" preload="none"></audio>
-<script src="js/app.js?v=1798297584" defer></script>
+<script src="js/app.js?v=1798299908" defer></script>
 </body>
 </html>
