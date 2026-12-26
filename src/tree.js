@@ -71,7 +71,7 @@ export function createTree(canvas, { map, reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
   const U = {
-    uT: { value: 0 }, uGrow: { value: 0 }, uMap: { value: 0 }, uDist: { value: -1 }, uDistMix: { value: 0 },
+    uT: { value: 0 }, uGrow: { value: 0 }, uMap: { value: 0 }, uSel: { value: [0, 0, 0, 0, 0] }, uDistMix: { value: 0 },
     uPtr: { value: V(0, -99, 0) }, uPush: { value: 0 }, uBeat: { value: 0 }, uNight: { value: 0 }, uDay: { value: 0 },
     uGust: { value: 0 }, uSize: { value: 1 }, uPx: { value: 1 }
   };
@@ -193,14 +193,14 @@ export function createTree(canvas, { map, reduced }) {
   const leafMat = new THREE.ShaderMaterial({
     uniforms: U,
     vertexShader: `attribute vec3 aP; attribute vec4 aM; attribute vec4 aR; attribute float aO,aI; uniform float uPx;
-      uniform float uT,uGrow,uMap,uDist,uDistMix,uPush,uBeat,uGust,uSize; uniform vec3 uPtr; varying float vO; varying float vR; varying float vL; varying float vD;
+      uniform float uT,uGrow,uMap,uSel[5],uDistMix,uPush,uBeat,uGust,uSize; uniform vec3 uPtr; varying float vO; varying float vR; varying float vL; varying float vD;
       mat3 rot(vec3 a){ vec3 s=sin(a),c=cos(a); return mat3(c.y*c.z,c.y*s.z,-s.y, s.x*s.y*c.z-c.x*s.z,s.x*s.y*s.z+c.x*c.z,s.x*c.y, c.x*s.y*c.z+s.x*s.z,c.x*s.y*s.z-s.x*c.z,c.x*c.y); }
       void main(){
         float g=smoothstep(.0,.16,uGrow*1.2-.60-aR.x*.3-length(aP.xz)*.012);
         float m=smoothstep(0.,1.,clamp(uMap*1.7-aR.y*.7,0.,1.));
         vec3 p=aP; float w=sin(uT*1.3+aP.x*.6+aR.x*6.)*.06+sin(uT*2.1+aP.z)*.04; p+=vec3(w,w*.5,w*.7)*(1.+uGust*4.);
         p+=normalize(aP-vec3(0.,7.5,0.))*uBeat*(.2+.55*aR.z);
-        vec3 t=aM.xyz; float sel=1.-step(.5,abs(aM.w-uDist)); t.z+=sel*uDistMix*(.7+.3*sin(uT*2.+aR.x*6.));
+        vec3 t=aM.xyz; float sel=smoothstep(0.,1.,uSel[int(clamp(aM.w+.5,0.,4.))]); t.z+=sel*uDistMix*(.7+.3*sin(uT*2.+aR.x*6.));
         vec3 path=vec3(sin(aR.z*6.28+uMap*7.)*5.,sin(aR.w*6.28+uMap*5.)*3.,cos(aR.z*6.28+uMap*6.)*5.)*sin(m*3.1416);
         p=mix(p,t,m)+path;
         vec3 d=p-uPtr; float q=exp(-dot(d,d)*.42)*uPush; p+=normalize(d+vec3(.001,.12,.0))*q*1.9;
@@ -269,7 +269,7 @@ export function createTree(canvas, { map, reduced }) {
     S.push *= Math.exp(-dt * 1.6); S.gust *= Math.exp(-dt * .9);
     U.uT.value = reduced ? 0 : (now - t0) / 1000; U.uGrow.value = S.grow; U.uMap.value = S.map; U.uNight.value = S.night; U.uPtr.value.copy(ptr); U.uPush.value = reduced ? 0 : S.push;
     U.uBeat.value += (S.beat - U.uBeat.value) * .35; U.uGust.value = S.gust; S.dayNow += (S.day - S.dayNow) * (reduced ? 1 : .06); U.uDay.value = S.dayNow;
-    S.distMix += ((S.dist >= 0 ? 1 : 0) - S.distMix) * .12; if (S.dist >= 0) U.uDist.value = S.dist; U.uDistMix.value = S.distMix;
+    S.distMix += ((S.dist >= 0 ? 1 : 0) - S.distMix) * .12; if (S.dist >= 0) for (let k = 0; k < 5; k++) { const a = U.uSel.value, to = k === S.dist ? 1 : 0; a[k] = reduced ? to : a[k] + Math.max(-dt / .4, Math.min(dt / .4, to - a[k])); } U.uDistMix.value = S.distMix;
     roots.forEach((r, k) => { const g = r.material.uniforms.uGlow; g.value += ((S.root === k ? 1 : 0) - g.value) * .1; });
     renderer.render(scene, camera); api.onframe && api.onframe();
   }

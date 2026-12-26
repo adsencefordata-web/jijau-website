@@ -39,6 +39,11 @@ function roll(b) {
   const go = n => { if (b._r !== id) return; const p = clamp((n - t0) / D), v = Math.round(N * (1 - Math.pow(1 - p, 4))); b.textContent = p < 1 ? full.replace(m[0], m[0].includes(',') ? v.toLocaleString('en-IN') : v) : full; if (p < 1) requestAnimationFrame(go); }; go(t0);
 }
 
+// each number rolls once, the first time it is really on view
+const rolled = new WeakSet(), rollIn = el => $$('b', el).forEach(b => { if (!rolled.has(b)) { rolled.add(b); roll(b); } });
+const rollSeen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rollSeen.unobserve(e.target); if (!rolled.has(e.target)) { rolled.add(e.target); roll(e.target); } } }), { threshold: .6 });
+const watchRolls = () => $$('.base b,.year b,.mini b,.trio b,.trio3 b,.tools b').forEach(b => { if (!rolled.has(b)) rollSeen.observe(b); });
+
 // ---------------------------------------------------------------- 3D tree
 let tree = null;
 try { tree = createTree($('#tree'), { map: DATA.map, reduced }); } catch (e) { document.documentElement.classList.add('no3d'); }
@@ -67,13 +72,14 @@ onLang.push(() => {
   $('#rootpanels').innerHTML = PROG.map((p, i) => `<article class="rp${step === i ? ' on' : ''}"><h2>${t(p.n)}</h2><p>${t(p.p)}</p><ul>${p.s.map(s => `<li><b>${L ? s[0].replace('1 lakh+', '१ लाख+') : s[0]}</b>${s[1 + L]}</li>`).join('')}</ul><a class="btn gold" href="${p.to}">${t(['See this work', 'हे कार्य पाहा'])}</a></article>`).join('');
   $('#dists').innerHTML = DIST.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${dist === i}">${t(d.n)}</button>`).join('');
   $('#pins').innerHTML = DIST.map(d => `<span>${t(d.n)}</span>`).join('');
+  // all five cards stay in place and cross-fade, so switching never reloads a photo or changes the height
+  $('#glimpse').innerHTML = DIST.map(d => `<div class="gc"><figure><img src="${pic(d.i)}" alt="" decoding="async">${d.i[0] === 'g' ? `<figcaption>${t(['Notebook distribution, all five districts', 'वही वाटप, पाचही जिल्हे'])}</figcaption>` : ''}</figure><ul>${d.f.map(f => `<li><b>${L ? FW[f[0]] || f[0] : f[0]}</b><span>${f[1 + L]}</span></li>`).join('')}</ul></div>`).join('');
   setDist(Math.max(0, dist));
 });
 let distHold = -1e9, distTimer = 0;
 function setDist(i) {
-  dist = i; const d = DIST[i]; $$('#dists button').forEach((x, k) => x.setAttribute('aria-pressed', k === i)); $$('#pins span').forEach((x, k) => x.classList.toggle('at', k === i));
-  $('#glimpse').innerHTML = `<figure><img src="${pic(d.i)}" alt="">${d.i[0] === 'g' ? `<figcaption>${t(['Notebook distribution, all five districts', 'वही वाटप, पाचही जिल्हे'])}</figcaption>` : ''}</figure><div><ul>${d.f.map(f => `<li><b>${L ? FW[f[0]] || f[0] : f[0]}</b><span>${f[1 + L]}</span></li>`).join('')}</ul></div>`;
-  if (step === 5) $$('#glimpse b').forEach(roll);
+  dist = i; $$('#dists button').forEach((x, k) => x.setAttribute('aria-pressed', k === i)); $$('#pins span').forEach((x, k) => x.classList.toggle('at', k === i));
+  $$('.gc').forEach((x, k) => { x.classList.toggle('on', k === i); x.setAttribute('aria-hidden', k !== i); if (k === i && step === 5) rollIn(x); });
   if (tree) tree.S.dist = step === 5 ? i : -1;
 }
 $('#rootnav').onclick = e => { const b = e.target.closest('button'); if (b) goStep(+b.dataset.i); };
@@ -89,7 +95,7 @@ function onScroll() {
   const y = scrollY, vh = innerHeight, r = rootsEl.getBoundingClientRect(), span = r.height - vh, q = -r.top / span * 6; // 0..6 inside roots
   const fin = $('#join').getBoundingClientRect(), solid = $('.solid').getBoundingClientRect();
   const s = q < 0 ? -1 : Math.min(5, Math.floor(q));
-  if (s !== step) { step = s; $$('.rp').forEach((p, i) => p.classList.toggle('on', i === s)); $$('#rootnav button').forEach((b, i) => b.setAttribute('aria-current', i === s)); if (s >= 0 && s < 5) $$('.rp')[s].querySelectorAll('li b').forEach(roll); $('#rootnav').style.visibility = s < 0 || s === 5 ? 'hidden' : 'visible'; $('#mapstep').classList.toggle('on', s === 5); if (tree) tree.S.dist = s === 5 ? dist : -1; }
+  if (s !== step) { step = s; $$('.rp').forEach((p, i) => p.classList.toggle('on', i === s)); $$('#rootnav button').forEach((b, i) => b.setAttribute('aria-current', i === s)); if (s >= 0 && s < 5) $$('.rp')[s].querySelectorAll('li b').forEach(roll); $('#rootnav').style.visibility = s < 0 || s === 5 ? 'hidden' : 'visible'; $('#mapstep').classList.toggle('on', s === 5); if (s === 5) rollIn($$('.gc')[dist]); if (tree) tree.S.dist = s === 5 ? dist : -1; }
   rootsEl.classList.toggle('in', q > -.12);
   if (tree) {
     const inFin = fin.top < vh * 1.2;
@@ -166,7 +172,7 @@ addEventListener('scroll', vowLit, { passive: true });
       k = p; const i = p < .3 ? 0 : p < .6 ? 1 : 2; $$('.chap').forEach((x, q) => x.classList.toggle('on', q === i));
       const ph = clamp((p - .1) / .12); im.style.opacity = ph; c.style.opacity = 1 - clamp((p - .16) / .1);
       if (ph < 1 || p < .27) { g.clearRect(0, 0, W, H); const s = Math.max(1.5, W / 190); for (const q of G) { const f = clamp(e * 1.6 - q[5] * .6), z = 1 - f * f * (3 - 2 * f); g.fillStyle = q[2]; g.globalAlpha = 1 - z * .7; g.fillRect((q[0] + q[3] * z) * W, (q[1] + q[4] * z + (z ? Math.sin(now / 900 + q[5] * 9) * .01 : 0)) * H, s, s); } }
-      $$('#rings path').forEach((x, q) => { const f = clamp((p - .32 - q * .085) / .13); x.style.strokeDashoffset = 1 - f; x.style.opacity = f ? 1 - q * .06 : 0; }); $$('#rings text').forEach((x, q) => { x.style.opacity = p > .4 + q * .085 ? 1 : 0; });
+      $$('#rings path').forEach((x, q) => { const f = clamp((p - .32 - q * .085) / .13); x.style.strokeDashoffset = 1 - f; x.style.opacity = f ? 1 - q * .06 : 0; }); $$('#rings text').forEach((x, q) => { const v = p > .4 + q * .085; if (v && x.style.opacity !== '1') roll(x.firstElementChild); x.style.opacity = v ? 1 : 0; });
     }
     requestAnimationFrame(draw);
   }
@@ -210,13 +216,13 @@ function hosp() {
   $('#htabs').innerHTML = HOSP.map((x, i) => `<button role="tab" type="button" id="ht${i}" aria-controls="hp${i}" data-i="${i}">${t(x.n)}<i></i></button>`).join('');
   $('#hbody').innerHTML = HOSP.map((h, q) => `<div class="hp" id="hp${q}" role="tabpanel" aria-labelledby="ht${q}"><div class="hpic"><img src="${pic(h.i)}" alt="${t(['Jijau hospital, ', 'जिजाऊ रुग्णालय, '])}${t(h.n)}" loading="lazy"></div><div class="hinfo"><p>${t(h.p)}</p>${h.v.map(([n, k]) => `<div class="svc"><b>${n}+</b><span>${t(S[k])}</span><div class="dots" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div></div>`).join('')}<div class="row"><a class="btn gold" href="tel:${h.tel}">${t(['Call', 'कॉल करा'])} ${h.tel}</a><button class="btn line" type="button" data-sheet="healthcare">${t(['Full details', 'सविस्तर माहिती'])}</button></div></div></div>`).join(''); goH(hi);
 }
-function goH(i) { hi = i; ht = 0; $$('#htabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.lastElementChild.style.transform = ''; }); $$('.hp').forEach((p, k) => p.classList.toggle('on', k === i)); $('#hhold').textContent = stopped ? t(['Resume slideshow', 'पुन्हा सुरू करा']) : t(['Pause slideshow', 'स्लाइड थांबवा']); $('#hhold').setAttribute('aria-pressed', stopped); }
+function goH(i) { hi = i; ht = 0; $$('#htabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.lastElementChild.style.transform = ''; }); $$('.hp').forEach((p, k) => p.classList.toggle('on', k === i)); if (hin) rollIn($$('.hp')[i]); $('#hhold').textContent = stopped ? t(['Resume slideshow', 'पुन्हा सुरू करा']) : t(['Pause slideshow', 'स्लाइड थांबवा']); $('#hhold').setAttribute('aria-pressed', stopped); }
 // moves on every 4 seconds; waits while the pointer or keyboard focus is on it
 {
   const el = $('#hospitals'); let last = 0; if (reduced) stopped = true;
   const held = () => stopped || document.hidden || $('#hbody').matches(':hover') || $('#htabs').matches(':hover') || $('#hbody').matches(':focus-within') || $$('dialog').some(d => d.open);
   const tick = n => { if (!hin) return; const d = Math.min(1500, n - last); last = n; if (!held()) { ht += d; if (ht >= 4e3) goH((hi + 1) % 3); } const b = $$('#htabs i')[hi]; if (b) b.style.transform = `scaleX(${stopped ? 1 : ht / 4e3})`; requestAnimationFrame(tick); };
-  seen($('#hbody'), v => { if (v && !hin) { hin = true; last = performance.now(); requestAnimationFrame(tick); } else if (!v) hin = false; }, { th: .15 });
+  seen($('#hbody'), v => { if (v && !hin) { hin = true; rollIn($$('.hp')[hi]); last = performance.now(); requestAnimationFrame(tick); } else if (!v) hin = false; }, { th: .15 });
   $('#hhold').onclick = () => { stopped = !stopped; goH(hi); };
 }
 $('#htabs').onclick = e => { const b = e.target.closest('button'); if (b) goH(+b.dataset.i); };
@@ -296,8 +302,8 @@ onLang.push(hosp, () => {
     ['50,000+', ['at career camps each year', 'विद्यार्थी दरवर्षी करिअर शिबिरांत'], ['Free guidance on careers, higher education and competitive exams.', 'करिअर, उच्च शिक्षण आणि स्पर्धा परीक्षांविषयी मोफत मार्गदर्शन.'], 'educ34'],
     ['50+', ['new schools ahead', 'नवीन शाळांचे ध्येय'], ['We aspire to establish 50+ new CBSE schools in Maharashtra.', 'महाराष्ट्रात ५० हून अधिक नवीन CBSE शाळा उभारण्याचे आमचे ध्येय.'], 'educ27']
   ]; let cur = 0;
-  const pad = $('#pad');
-  const show = () => $$('.pg', pad).forEach((p, i) => { p.classList.toggle('gone', i < cur); p.tabIndex = i === cur ? 0 : -1; p.setAttribute('aria-hidden', i !== cur); });
+  const pad = $('#pad'); let inSight = false; seen(pad, () => { inSight = true; show(); }, { th: .5, once: true });
+  const show = () => $$('.pg', pad).forEach((p, i) => { p.classList.toggle('gone', i < cur); p.tabIndex = i === cur ? 0 : -1; p.setAttribute('aria-hidden', i !== cur); if (i === cur && inSight) rollIn(p); });
   onLang.push(() => { pad.innerHTML = PG.map((p, i) => `<button type="button" class="pg" style="z-index:${PG.length - i}"><span class="in"><span><b>${L && p[4] ? p[4] : p[0]}</b><h3>${t(p[1])}</h3><p>${t(p[2])}</p></span><img src="${pic(p[3])}" alt="" loading="lazy"></span><small>${i < PG.length - 1 ? t(['Lift to turn', 'पान उचला']) : t(['Start again', 'पुन्हा सुरुवातीपासून'])}</small></button>`).join(''); show(); });
   // take hold of a page and lift it; let go past a third and it turns
   let hold = null, moved = 0; const H0 = () => pad.clientHeight;
@@ -426,7 +432,6 @@ $$('[data-strip]').forEach(s => { const l = DATA.photos.filter(p => p[1] === s.d
   ['touchstart', 'touchmove', 'touchend', 'wheel'].forEach(v => s.addEventListener(v, () => { wait = performance.now() + 1800; }, { passive: true }));
   seen(s, v => { if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(go); } else if (!v) on = false; });
 });
-$$('[data-n]').forEach(b => { if (reduced) return; const N = +b.dataset.n; seen(b, v => { if (!v) return; const t0 = performance.now(), go = n => { const p = clamp((n - t0) / 1500); b.textContent = Math.round(N * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { th: .4, once: true }); });
 {
   const w = $('#wall'); let cat = 'all', list = [], x = 0, y = 0, vx = -.35, vy = -.12, down = null, moved = 0, on = false, pool = new Map(), CW, CH;
   const mod = (a, n) => ((a % n) + n) % n;
@@ -500,6 +505,7 @@ $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d)
 // current section in the menu
 $$('#menu a').forEach(a => { const s = $(a.getAttribute('href')); new IntersectionObserver(es => es.forEach(e => a.classList.toggle('cur', e.isIntersecting)), { rootMargin: '-45% 0px -50%' }).observe(s); });
 
+onLang.push(watchRolls);
 setLang(store.get('jijau-lang') === '1' ? 1 : 0); onScroll();
 if (tree) { tree.S.day = tree.S.dayNow = day ? 1 : 0; }
 themeText();
