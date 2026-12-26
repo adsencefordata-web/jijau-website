@@ -240,7 +240,8 @@ export function createTree(canvas, { map, reduced }) {
   const ptrN = new THREE.Vector2(9, 9), ptr = V(0, -99, 0), ray = new THREE.Raycaster(), plane = new THREE.Plane(), look = V(0, 6, 0), pos = V(0, 6, 30);
   let W = 1, H = 1, portrait = false, t0 = performance.now(), last = t0, visible = true;
   function resize() {
-    W = innerWidth; H = innerHeight; portrait = W / H < .9; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); U.uSize.value = portrait ? 1.1 : 1; U.uPx.value = renderer.getPixelRatio() * H / Math.tan(19 * Math.PI / 180) / 2 * (portrait ? 1.45 : 1);
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; if (w === W && h === H) return; // a phone's address bar sliding must not redraw the tree
+    W = w; H = h; portrait = W / H < .9; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); U.uSize.value = portrait ? 1.1 : 1; U.uPx.value = renderer.getPixelRatio() * H / Math.tan(19 * Math.PI / 180) / 2 * (portrait ? 1.45 : 1);
   }
   // camera key per stage: 0 hero, 1..5 roots, 6 map, 7 finale
   function key(i) {

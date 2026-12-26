@@ -95,7 +95,7 @@ function onScroll() {
   const y = scrollY, vh = innerHeight, r = rootsEl.getBoundingClientRect(), span = r.height - vh, q = -r.top / span * 6; // 0..6 inside roots
   const fin = $('#join').getBoundingClientRect(), solid = $('.solid').getBoundingClientRect();
   const s = q < 0 ? -1 : Math.min(5, Math.floor(q));
-  if (s !== step) { step = s; $$('.rp').forEach((p, i) => p.classList.toggle('on', i === s)); $$('#rootnav button').forEach((b, i) => b.setAttribute('aria-current', i === s)); if (s >= 0 && s < 5) $$('.rp')[s].querySelectorAll('li b').forEach(roll); $('#rootnav').style.visibility = s < 0 || s === 5 ? 'hidden' : 'visible'; $('#mapstep').classList.toggle('on', s === 5); if (s === 5) rollIn($$('.gc')[dist]); if (tree) tree.S.dist = s === 5 ? dist : -1; }
+  if (s !== step) { step = s; $$('.rp').forEach((p, i) => p.classList.toggle('on', i === s)); $$('#rootnav button').forEach((b, i) => { b.setAttribute('aria-current', i === s); if (i === s) { const n = $('#rootnav'); n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' }); } }); if (s >= 0 && s < 5) $$('.rp')[s].querySelectorAll('li b').forEach(roll); $('#rootnav').style.visibility = s < 0 || s === 5 ? 'hidden' : 'visible'; $('#mapstep').classList.toggle('on', s === 5); if (s === 5) rollIn($$('.gc')[dist]); if (tree) tree.S.dist = s === 5 ? dist : -1; }
   rootsEl.classList.toggle('in', q > -.12);
   if (tree) {
     const inFin = fin.top < vh * 1.2;
